@@ -5,7 +5,7 @@
  const groups=[...document.querySelectorAll('[data-coa-group]')];
  const normalize=value=>String(value||'').toLowerCase()
   .replace(/[\-\u2010-\u2015]/g,'')
-  .replace(/[^a-z0-9]+/g,' ').trim();
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const searchable=new Map(cards.map(card=>[card,normalize(card.textContent)]));
  function update(){
   const query=normalize(input.value);
