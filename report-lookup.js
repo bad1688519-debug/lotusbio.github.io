@@ -1,4 +1,4 @@
-/* Lotus Biotech report access v1. Each random code supplies its own decryption key.
+/* LotusBio report access v1. Each random code supplies its own decryption key.
    Only encrypted payloads are public; no code directory or decryption keys ship. */
 (() => {
   'use strict';
@@ -40,7 +40,7 @@
     clear();
     const code = field.value.toUpperCase().replace(/[\s-]/g, '');
     if (!/^LB[A-Z2-7]{24}$/.test(code)) {
-      status.textContent = 'Enter the complete Lotus Biotech access code, including its LB prefix.';
+      status.textContent = 'Enter the complete LotusBio access code, including its LB prefix.';
       field.focus(); return;
     }
     if (!crypto.subtle) {
@@ -90,7 +90,7 @@
     } catch (error) {
       if (version === requestVersion) {
         clear();
-        status.textContent = error.name === 'AbortError' ? 'Lookup cancelled.' : 'Report could not be opened. Check the complete code and your connection, or contact Lotus Biotech.';
+        status.textContent = error.name === 'AbortError' ? 'Lookup cancelled.' : 'Report could not be opened. Check the complete code and your connection, or contact LotusBio.';
       }
     } finally {
       if (version === requestVersion) button.disabled = false;
