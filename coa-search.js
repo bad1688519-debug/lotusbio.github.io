@@ -7,7 +7,7 @@
  const normalize=value=>String(value||'').toLowerCase()
   .replace(/[\-\u2010-\u2015]/g,'')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const searchable=new Map(cards.map(card=>[card,normalize(card.textContent)]));
+ const searchable=new Map(cards.map(card=>[card,normalize(card.dataset.coaSearch || card.textContent)]));
  const reportCount=count=>count+(count===1?' report':' reports');
  input.value=new URLSearchParams(location.search).get('q')||'';
  function update(syncAddress=false){
@@ -29,6 +29,12 @@
   }
   document.getElementById('coa-count').textContent=reportCount(count);
   document.getElementById('coa-empty').hidden=count>0;
+  document.querySelectorAll('[data-other-report-library]').forEach(link=>{
+   const target=new URL(link.href,location.href);
+   if(input.value.trim())target.searchParams.set('q',input.value.trim());
+   else target.searchParams.delete('q');
+   link.href=target.pathname+target.search+target.hash;
+  });
   if(syncAddress){
    const url=new URL(location.href);
    if(input.value.trim())url.searchParams.set('q',input.value.trim());
@@ -41,6 +47,6 @@
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();input.value=link.dataset.coaFilter;update(true);
  }));
- document.querySelectorAll('.coa-categories a').forEach(link=>link.addEventListener('click',()=>{input.value='';update(true);}));
+ document.querySelectorAll('.coa-categories a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{input.value='';update(true);}));
  update();
 })();
