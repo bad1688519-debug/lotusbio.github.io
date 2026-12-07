@@ -34,7 +34,7 @@ document.querySelectorAll('form[data-inquiry]').forEach(form => {
     const data = new FormData(form);
     const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements',source_page:'Source page',request_type:'Request type',sequence:'Sequence / project summary',purity:'Target purity',modifications:'Modification requirements',timeline:'Preferred timing'};
     const body = Object.entries(labels).filter(([key])=>data.has(key)).map(([key,label])=>label+': '+data.get(key)).join('\n');
-    const subject = data.get('request_type') === 'Sample vials for laboratory testing' ? 'LotusBio sample-vial testing inquiry' : data.get('request_type') === 'COA documentation request' ? 'LotusBio COA documentation request' : data.get('request_type') === 'Custom peptide synthesis' ? 'LotusBio custom peptide synthesis inquiry' : 'LotusBio wholesale inquiry';
+    const subject = data.get('request_type') === 'Sample vials for laboratory testing' ? 'Lotus Biotech sample-vial testing inquiry' : data.get('request_type') === 'COA documentation request' ? 'Lotus Biotech COA documentation request' : data.get('request_type') === 'Custom peptide synthesis' ? 'Lotus Biotech custom peptide synthesis inquiry' : 'Lotus Biotech wholesale inquiry';
     let panel = form.querySelector('#email-fallback');
     if (!panel) {panel=document.createElement('div');panel.id='email-fallback';form.append(panel);}
     panel.replaceChildren();
@@ -77,7 +77,7 @@ const LOTUSBIO_FAVICON = '/assets/favicon.png';
   icon.href = LOTUSBIO_FAVICON;
 })();
 
-// Use the transparent high-resolution LotusBio logo across shared site chrome.
+// Use the transparent high-resolution Lotus Biotech logo across shared site chrome.
 const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
 (() => {
   document.querySelectorAll('img[src="/assets/logo.jpg"]').forEach((img) => {
@@ -110,8 +110,8 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
   `;
   document.head.append(style);
   const contacts = [
-    {name:'LotusBio Support', role:'Customer service', phone:'+852 6558 1902', number:'85265581902'},
-    {name:'LotusBio Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'}
+    {name:'Lotus Biotech Support', role:'Customer service', phone:'+852 6558 1902', number:'85265581902'},
+    {name:'Lotus Biotech Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'}
   ];
   function createContacts() {
     const section = document.createElement('section');
@@ -128,7 +128,7 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
       const avatar = document.createElement('img');
       avatar.className = 'lb-support-avatar';
       avatar.src = '/assets/favicon.png';
-      avatar.alt = 'LotusBio logo';
+      avatar.alt = 'Lotus Biotech logo';
       avatar.width = 52;
       avatar.height = 52;
       const identity = document.createElement('div');
