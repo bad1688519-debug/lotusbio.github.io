@@ -32,7 +32,21 @@ document.querySelectorAll('form[data-inquiry]').forEach(form => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements',source_page:'Source page',request_type:'Request type',sequence:'Sequence / project summary',purity:'Target purity',modifications:'Modification requirements',timeline:'Preferred timing'};
+    // Pilot: describe the immediate referrer for the COA documentation form only.
+    // Do not store a full referrer, query parameters, cookies or cross-page history.
+    if (location.pathname === '/coas/' && data.get('request_type') === 'COA documentation request') {
+      let channel = 'Unknown';
+      if (document.referrer) {
+        try {
+          const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+          if (['google.com', 'google.co.uk', 'google.de', 'google.fr', 'google.ca'].includes(host)) channel = 'Google';
+          else if (host === 'bing.com') channel = 'Bing';
+        } catch {}
+      }
+      data.set('source_page', 'lbiopeptides.com/coas/');
+      data.set('referrer_channel', channel);
+    }
+    const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements',source_page:'Source page',referrer_channel:'Referrer channel',request_type:'Request type',sequence:'Sequence / project summary',purity:'Target purity',modifications:'Modification requirements',timeline:'Preferred timing'};
     const body = Object.entries(labels).filter(([key])=>data.has(key)).map(([key,label])=>label+': '+data.get(key)).join('\n');
     const subject = data.get('request_type') === 'Sample vials for laboratory testing' ? 'LotusBio sample-vial testing inquiry' : data.get('request_type') === 'COA documentation request' ? 'LotusBio COA documentation request' : data.get('request_type') === 'Custom peptide synthesis' ? 'LotusBio custom peptide synthesis inquiry' : 'LotusBio wholesale inquiry';
     let panel = form.querySelector('#email-fallback');
