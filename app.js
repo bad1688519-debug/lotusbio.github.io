@@ -22,7 +22,7 @@ document.querySelectorAll('form[data-inquiry]').forEach(form => {
 
   // Preserve the raw-material page context without accepting an external source URL.
   const sourcePath = params.get('source') || '';
-  if (location.pathname === '/wholesale/' && /^\/raw-materials\/(?:[a-z0-9-]+\/)?$/.test(sourcePath)) {
+  if (location.pathname === '/wholesale/' && (/^\/raw-materials\/(?:[a-z0-9-]+\/)?$/.test(sourcePath) || sourcePath === '/products/ghk-cu/')) {
     const source = document.createElement('input');
     source.type = 'hidden'; source.name = 'source_page'; source.value = sourcePath;
     form.append(source);

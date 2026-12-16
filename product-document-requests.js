@@ -32,7 +32,8 @@
       link.href = 'https://wa.me/85292734987?text=' + encodeURIComponent(message);
     });
     document.querySelectorAll('[data-selected-quote]').forEach(link => {
-      link.href = '/wholesale/?product=' + encodeURIComponent(selection) + '#inquiry';
+      const source = product.dataset.quoteSource === '/products/ghk-cu/' ? '&source=%2Fproducts%2Fghk-cu%2F' : '';
+      link.href = '/wholesale/?product=' + encodeURIComponent(selection) + source + '#inquiry';
     });
   }
   spec.addEventListener('change', updateDocumentLinks);
