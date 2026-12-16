@@ -21,6 +21,16 @@
     document.querySelectorAll('[data-test-sample]').forEach(link => {
       link.href = '/wholesale/?inquiry=sample-testing&product=' + encodeURIComponent(sampleSelection) + '#inquiry';
     });
+    product.querySelectorAll('[data-selected-whatsapp]').forEach(link => {
+      const message = [
+        "Hello LotusBio, I'd like a quote for " + product.dataset.product + ".",
+        '',
+        'Specification and SKU: ' + spec.value,
+        'Quantity (boxes): ' + (valid ? count : ''),
+        'Destination country:'
+      ].join('\n');
+      link.href = 'https://wa.me/85292734987?text=' + encodeURIComponent(message);
+    });
     document.querySelectorAll('[data-selected-quote]').forEach(link => {
       link.href = '/wholesale/?product=' + encodeURIComponent(selection) + '#inquiry';
     });
