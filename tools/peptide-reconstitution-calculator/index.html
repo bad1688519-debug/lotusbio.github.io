@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><title>Peptide Reconstitution Calculator | LotusBio</title>
+<meta name="description" content="Calculate peptide solution concentration, final volume, or sample mass for laboratory work. Switch between mg, µg, mL and µL and see the formula."><link rel="canonical" href="https://lbiopeptides.com/tools/peptide-reconstitution-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Peptide Reconstitution Calculator | LotusBio"><meta property="og:description" content="Calculate peptide solution concentration, final volume, or sample mass for laboratory work. Switch between mg, µg, mL and µL and see the formula."><meta property="og:url" content="https://lbiopeptides.com/tools/peptide-reconstitution-calculator/">
+<style>
+:root{color-scheme:light;--ink:#142e2a;--sub:#47605a;--green:#17634e;--deep:#143c32;--border:#cee0d9;--soft:#eef7f3}*{box-sizing:border-box}
+body{margin:0;background:#fbfdfc;color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.5}a{color:var(--green)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #277759;outline-offset:3px}
+header{border-bottom:1px solid var(--border);background:#fff} .top,main,footer{max-width:1032px;margin:auto;padding-inline:24px}
+.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;text-decoration:none;color:var(--deep);font-weight:850;letter-spacing:.07em}
+main{padding-block:38px 52px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.77rem;font-weight:750;color:var(--green);margin:0 0 8px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0 0 10px;letter-spacing:-.035em}h2{font-size:1.25rem;margin:0 0 10px}
+.intro{max-width:67ch;color:var(--sub);margin:0 0 22px}.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff}
+form,.output{padding:clamp(17px,3vw,29px);min-width:0}.output{background:var(--soft);border-left:1px solid var(--border)}label{display:block;font-weight:680;margin-bottom:5px}
+select,input{font-size:1rem;min-width:0;width:100%;font-family:inherit;color:var(--ink);background:#fff;border:1px solid #adc6bb;border-radius:8px;padding:9px 11px;min-height:44px}.field{margin-block:15px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:8px}.hint{font-size:.86rem;color:var(--sub);margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button{font-family:inherit;font-size:.92rem;font-weight:700;min-height:44px;background:#fff;border:1px solid #adc6bb;border-radius:8px;color:var(--deep);padding:8px 13px;cursor:pointer}.primary{background:var(--green);border-color:var(--green);color:white}
+output{display:block;font-size:clamp(1.35rem,4vw,2.1rem);line-height:1.2;font-weight:780;margin:10px 0;overflow-wrap:anywhere}.sub{color:var(--sub);overflow-wrap:anywhere}.method{border-top:1px solid var(--border);padding-top:16px;margin-top:22px}.method p,.scope p{margin:6px 0}.scope{margin-top:26px;max-width:75ch}.scope h2{margin-top:16px}footer{color:var(--sub);padding-bottom:22px;font-size:.9rem}
+@media(max-width:690px){.tool{grid-template-columns:1fr}.output{border-left:0;border-top:1px solid var(--border)}.top,main,footer{padding-inline:16px}main{padding-block:24px 36px}}
+</style></head><body>
+<header><div class="top"><a class="brand" href="/">LOTUSBIO</a><a href="/guides/">Buyer guides</a></div></header>
+<main><p class="eyebrow">Laboratory research tool</p><h1>Peptide Reconstitution Calculator</h1>
+<p class="intro">Convert mass, final solution volume, and concentration for laboratory records. Pick what to calculate, enter two known values, and check the units.</p>
+<div class="tool"><form id="calc" autocomplete="off" novalidate>
+<label for="mode">Calculate</label>
+<select id="mode"><option value="concentration">Final concentration</option><option value="volume">Final solution volume</option><option value="mass">Mass in a measured sample</option></select>
+<div class="field"><label id="label-a" for="value-a">Peptide mass</label><div class="fields"><input id="value-a" type="text" inputmode="decimal" placeholder="Enter a value" maxlength="24"><select id="unit-a" aria-label="First value unit"></select></div></div>
+<div class="field"><label id="label-b" for="value-b">Final solution volume</label><div class="fields"><input id="value-b" type="text" inputmode="decimal" placeholder="Enter a value" maxlength="24"><select id="unit-b" aria-label="Second value unit"></select></div><p class="hint" id="input-hint"></p></div>
+<div class="actions"><button class="primary" type="submit">Calculate result</button><button id="example" type="button">Try example</button><button id="clear" type="button">Clear</button></div>
+</form>
+<div class="output"><p class="eyebrow">Result</p><h2 id="result-title">Final concentration</h2><div aria-live="polite" aria-atomic="true"><output id="result" for="value-a value-b">Awaiting values</output><p id="alt" class="sub"></p></div><div class="method"><h2>Formula</h2><p id="formula">Concentration = mass ÷ final solution volume</p><p class="hint">1 mg = 1,000 µg · 1 mL = 1,000 µL</p></div></div></div>
+<noscript><p>Enable JavaScript to use the calculator, or apply the formulas shown below.</p></noscript>
+<section class="scope" aria-labelledby="read-title"><h2 id="read-title">How to read the result</h2><p>Use the final measured solution volume, not the volume of liquid added. For example, 12 mg in a final volume of 8 mL equals 1.5 mg/mL or 1,500 µg/mL. Final volume is mass divided by target concentration; sample mass is concentration multiplied by the measured sample volume.</p>
+<h2>Laboratory use only</h2><p>This is a unit conversion tool. It does not choose a solvent, verify solubility or stability, or provide dosing or administration instructions. Not for human or veterinary use. Follow your laboratory protocol and applicable documentation.</p><p><a href="/guides/peptide-storage-guide/">Storage and handling guide</a> · <a href="/coas/#request-coa">Request batch documentation</a></p></section></main>
+<footer>LotusBio · Laboratory research resources</footer>
+<script>
+"use strict";
+(() => {
+const el=id=>document.getElementById(id);
+const units={mass:[["mg",1],["µg",0.001]],volume:[["mL",1],["µL",0.001]],concentration:[["mg/mL",1],["µg/mL",0.001]]};
+const spec={
+ concentration:{title:"Final concentration",a:["Peptide mass","mass"],b:["Final solution volume","volume"],formula:"Concentration = mass ÷ final solution volume",hint:"Enter the measured final volume, not the amount of liquid added.",example:["12","8"],op:(a,b)=>a/b,outputs:["mg/mL","µg/mL"]},
+ volume:{title:"Final solution volume",a:["Peptide mass","mass"],b:["Target laboratory concentration","concentration"],formula:"Final solution volume = mass ÷ target concentration",hint:"Use the target concentration specified by your laboratory protocol.",example:["12","1.5"],op:(a,b)=>a/b,outputs:["mL","µL"]},
+ mass:{title:"Mass in a measured sample",a:["Solution concentration","concentration"],b:["Measured sample volume","volume"],formula:"Sample mass = concentration × measured volume",hint:"Enter a measured laboratory sample volume.",example:["1.5","4"],op:(a,b)=>a*b,outputs:["mg","µg"]}
+};
+const mode=el("mode"), va=el("value-a"), vb=el("value-b"), ua=el("unit-a"), ub=el("unit-b");
+const fmt=new Intl.NumberFormat("en-US",{maximumSignificantDigits:10});
+const format=n=>n<0.000001||n>=1000000000?n.toExponential(6).replace(/\.?0+e/,"e"):fmt.format(n);
+function setUnits(sel,kind){sel.replaceChildren(...units[kind].map(([name,factor])=>new Option(name,String(factor))));}
+function parse(text){
+ text=text.trim();
+ if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))return null;
+ const n=Number(text);return Number.isFinite(n)&&n>0?n:null;
+}
+function output(primary,secondary=""){el("result").textContent=primary;el("alt").textContent=secondary;}
+function calculate(submitted=false){
+ const a=parse(va.value), b=parse(vb.value), cur=spec[mode.value];
+ va.setAttribute("aria-invalid", String((submitted||!!va.value.trim())&&a===null));
+ vb.setAttribute("aria-invalid", String((submitted||!!vb.value.trim())&&b===null));
+ if(a===null||b===null){const invalid=(a===null&&!!va.value.trim())||(b===null&&!!vb.value.trim());output(submitted||invalid?"Enter two positive numbers":"Awaiting values",submitted||invalid?"Use a decimal point for fractions.":"");return;}
+ const n=cur.op(a*Number(ua.value),b*Number(ub.value)), alt=n*1000;
+ if(!Number.isFinite(n)||!Number.isFinite(alt)||n<=0){output("Result is outside the supported range");return;}
+ output(format(n)+" "+cur.outputs[0],format(alt)+" "+cur.outputs[1]);
+}
+function configure(){
+ const cur=spec[mode.value];el("result-title").textContent=cur.title;el("label-a").textContent=cur.a[0];el("label-b").textContent=cur.b[0];
+ ua.setAttribute("aria-label",cur.a[0]+" unit");ub.setAttribute("aria-label",cur.b[0]+" unit");setUnits(ua,cur.a[1]);setUnits(ub,cur.b[1]);
+ el("formula").textContent=cur.formula;el("input-hint").textContent=cur.hint;va.value=vb.value="";calculate();
+}
+el("calc").addEventListener("submit",e=>{e.preventDefault();calculate(true);});
+mode.addEventListener("change",configure);
+[va,vb].forEach(x=>x.addEventListener("input",()=>calculate()));[ua,ub].forEach(x=>x.addEventListener("change",()=>calculate()));
+el("example").addEventListener("click",()=>{const ex=spec[mode.value].example;ua.selectedIndex=ub.selectedIndex=0;va.value=ex[0];vb.value=ex[1];calculate();});
+el("clear").addEventListener("click",()=>{configure();va.focus();});
+configure();
+})();
+</script></body></html>
